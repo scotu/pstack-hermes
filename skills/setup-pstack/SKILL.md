@@ -70,16 +70,13 @@ Then overwrite `pstack-models.md` completely, so re-runs stay idempotent:
 # pstack role → executor for this Hermes profile. Read by the pstack-on-hermes and pstack-economy skills.
 # parent = this session's chat model · delegate = delegate_task child (delegation.model) · profile:<name> = message_agent to that bot
 # chat model: <model> · delegation.model: <model or "unset (= chat model)"> · cron model: <model or "none">
+# defaults: 2
 feature, refactoring: delegate
 bug-fix: delegate
 perf-issue: delegate
 hillclimb: delegate
 judgment and prose: parent
 hardest tasks: parent
-how explorer: delegate
-how explainer: parent
-why investigators: delegate
-why synthesizer: parent
 reflect tooling: delegate
 reflect judgment, divergent, synthesizer: parent
 arena runners: parent, delegate
@@ -89,7 +86,7 @@ architect runners: parent
 interrogate reviewers: delegate
 ```
 
-These are the defaults. Replace them with whatever the user confirmed. Mark at most one model `cron`.
+These are the defaults. Replace them with whatever the user confirmed. Mark at most one model `cron`. Keep the `# defaults: 2` line: poteto-mode reads a rule without it as written by an older setup. Drop any `how explorer`, `how explainer`, `why investigators` or `why synthesizer` line from an older rule; those roles are retired.
 
 ## 6. Confirm
 
