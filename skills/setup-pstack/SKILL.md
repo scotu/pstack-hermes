@@ -76,17 +76,13 @@ bug-fix: delegate
 perf-issue: delegate
 hillclimb: delegate
 judgment and prose: parent
-hardest tasks: parent
-reflect tooling: delegate
-reflect judgment, divergent, synthesizer: parent
 arena runners: parent, delegate
 arena cross-judge pool: parent
 swarm workers: delegate
-architect runners: parent
 interrogate reviewers: delegate
 ```
 
-These are the defaults. Replace them with whatever the user confirmed. Mark at most one model `cron`. Keep the `# defaults: 2` line: poteto-mode reads a rule without it as written by an older setup. Drop any `how explorer`, `how explainer`, `why investigators` or `why synthesizer` line from an older rule; those roles are retired.
+These are the defaults. Replace them with whatever the user confirmed. Mark at most one model `cron`. Keep the `# defaults: 2` line: poteto-mode reads a rule without it as written by an older setup. Drop any `how explorer`, `how explainer`, `why investigators`, `why synthesizer`, `hardest tasks`, `reflect tooling`, `reflect judgment, divergent, synthesizer` or `architect runners` line from an older rule; those roles are retired.
 
 ## 6. Confirm
 

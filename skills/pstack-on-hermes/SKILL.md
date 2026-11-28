@@ -18,7 +18,7 @@ pstack's skills are upstream text written for Cursor, kept unedited so they stay
 - When you delegate, give the child the full skill names it must load.
 - Cursor's built-in `create-skill` becomes the Hermes skill format: `SKILL.md` with `name` and `description` frontmatter, where `name` matches its directory, placed under the profile's `skills/<category>/<name>/`. Use `skill_manage` or write the file.
 - Cursor's built-in `babysit` doesn't exist. Use pstack's Babysit playbook, which is what poteto-mode wants anyway.
-- `/orchestrate` means poteto-mode's Orchestrate playbook (`playbooks/orchestrate.md`). The separate `orchestrate` plugin is not installed.
+- pstack has no `/orchestrate` skill, and the separate `orchestrate` plugin is not installed. For multi-agent work use poteto-mode's Autopilot-full or Autopilot-stack playbook, or the **figure-it-out** skill.
 - `make-bot-ui` is not in this build. Bots that need it ship their own.
 
 ## Subagents
@@ -38,15 +38,15 @@ Hermes has no per-call model. The chat model runs this session, and every `deleg
 - `parent`: do it yourself in this session. Cheap, or needs this conversation's context.
 - `delegate`: a `delegate_task` child.
 - `profile:<name>`: `message_agent` to that profile, which runs on its own model. This is the only way to get a different model family. It is asynchronous: send it, carry on with the other entries, and fold the reply in when its notification arrives. Never wait or poll.
-- **Panel roles** (architect runners, interrogate reviewers, arena runners, the arena cross-judge pool) are lists. pstack-economy decides how many entries run (lean: the first entry, the first two for arena runners; going wide: one run per entry). When every entry resolves to the same model, say that the panel's model diversity is reduced to prompt diversity. Arena's cross-judge picks an entry whose model differs from yours when one exists.
+- **Panel roles** (interrogate reviewers, arena runners, the arena cross-judge pool) are lists. pstack-economy decides how many entries run (lean: the first entry, the first two for arena runners; going wide: one run per entry). When every entry resolves to the same model, say that the panel's model diversity is reduced to prompt diversity. Arena's cross-judge picks an entry whose model differs from yours when one exists.
 
 ## Cursor features
 
 - `AskQuestion` becomes `clarify`. poteto-mode's rule still holds: settle what an experiment can settle, and ask only real preference or irreversible calls.
 - Cursor's `/loop` becomes Hermes `/loop` (a built-in with the same idea). Ending a wake with `LOOP_COMPLETE` on its own line stops it. For wakes that should outlive the session, use a cron job (`cronjob_manage`).
 - **Cursor cloud agent** or cloud VM (one per PR in the shipping and autopilot playbooks, a live lane's VM, a swarm worker with `environment: "cloud"` or `cloud_base_branch`) has no Hermes equivalent. Give each unit a local git worktree (`git worktree add`, or `delegation.worktree_isolation: true` in config) and a `delegate_task` child working in it. Pushing and opening PRs still go through `gh`. A cloud agent's status in the Cursor dashboard becomes `delegate_task(action="list")`.
-- **The agent's store** ("path in the system prompt") becomes the program dir `<profile home>/pstack-programs/<program>/`, the same dir the split audit tick uses (pstack-economy). Decision trails, subagent records with their stuck-after runtimes, orchestrate's project folder, and the store's `docs/` live there. Create it if it is missing.
-- orchestrate's **Project tracker (`notes.md`)** and **Project store** become `notes.md` and the files beside it in that program dir.
+- **The agent's store** ("path in the system prompt") becomes the program dir `<profile home>/pstack-programs/<program>/`, the same dir the split audit tick uses (pstack-economy). Decision trails, subagent records with their stuck-after runtimes, and the store's `docs/` live there. Create it if it is missing.
+- A Cursor **Project** becomes one long-lived session per program, and a **Project worker** becomes a `delegate_task` child whose kickoff still opens with the `worker.md` line. The **Project tracker (`notes.md`)** and **Project store** become `notes.md` and the files beside it in that program dir.
 - **PR and CI event subscriptions** become the split audit tick from pstack-economy, whose watcher escalates when a head moves, checks change, or a bot comments. Without a `cron` model there is no tick, so check each PR with `gh pr view` and `gh pr checks` when its owner reports back.
 - Cursor's `mcps/` directory and its MCP list become the MCP tools in this session's tool list.
 - `~/.cursor/rules/pstack-models.mdc` becomes `pstack-models.md` (see Models).

@@ -58,10 +58,11 @@ class SetupInventoryTest(unittest.TestCase):
         for needle in ("cost class", "self-hosted", "subscription", "per-token", "frontier", "strong", "light",
                        "tools", "cron", "# Models this profile can reach"):
             self.assertIn(needle, text)
-        for line in ("architect runners: parent\n", "arena runners: parent, delegate\n",
+        for line in ("arena runners: parent, delegate\n",
                      "arena cross-judge pool: parent\n", "interrogate reviewers: delegate\n"):
             self.assertIn(line, text)
         self.assertNotIn("interrogate reviewers: delegate, delegate, delegate", text)
+        self.assertNotIn("architect runners:", text.split("Drop any")[0])
 
 
 class SplitTickPlaybooksTest(unittest.TestCase):

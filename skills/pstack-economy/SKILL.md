@@ -18,7 +18,7 @@ Upstream pstack assumes model calls are cheap. On this profile they are not. App
 - **Duplicated work:** several agents do the same piece. Examples are races, best-of, several candidates for one artifact, several reviewers with one prompt, repeated verification lanes, and periodic re-checks. Run the lean width below.
 - **Free-executor exemption.** Duplicated work may run on a `self-hosted` executor (see Routing) when its output stays advisory and you read only a short report. Advisory means it never merges, dispatches, stands down, or decides.
 
-For a duplicated-work panel role in `pstack-models.md` (architect runners, arena runners, arena cross-judge pool, interrogate reviewers), use only the first entry, or the first two for arena runners, unless the user approved going wide. Profiles set up before this skill may list three entries; that is the go-wide width, not the default.
+For a duplicated-work panel role in `pstack-models.md` (arena runners, arena cross-judge pool, interrogate reviewers), use only the first entry, or the first two for arena runners, unless the user approved going wide. Profiles set up before this skill may list three entries; that is the go-wide width, not the default.
 
 ## Lean widths
 
