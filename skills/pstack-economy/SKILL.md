@@ -14,7 +14,7 @@ Upstream pstack assumes model calls are cheap. On this profile they are not. App
 
 ## Duplicated and divided work
 
-- **Divided work:** several agents each do a different piece. Examples are swarm coverage slices, `how` explorers on distinct angles, `why` investigators per evidence category, `reflect`'s three lenses, and poteto-mode delegates. Run it as the skill says, with subagents as needed.
+- **Divided work:** several agents each do a different piece. Examples are swarm coverage slices, `how` explorers on distinct angles, `why` investigators per evidence category, and poteto-mode delegates. Run it as the skill says, with subagents as needed.
 - **Duplicated work:** several agents do the same piece. Examples are races, best-of, several candidates for one artifact, several reviewers with one prompt, repeated verification lanes, and periodic re-checks. Run the lean width below.
 - **Free-executor exemption.** Duplicated work may run on a `self-hosted` executor (see Routing) when its output stays advisory and you read only a short report. Advisory means it never merges, dispatches, stands down, or decides.
 
@@ -26,7 +26,6 @@ For a duplicated-work panel role in `pstack-models.md` (arena runners, arena cro
 |---|---|---|
 | swarm, coverage slices | one worker per slice, no cap | — |
 | swarm, races and best-of | no race, one worker per arm | upstream races |
-| architect | one design by the parent that names the alternatives it rejected and why, with no runners | 2 to 3 runners |
 | arena | 2 candidates on different executors or model families, judged by the parent against the rubric, with no separate cross-judge | 3 candidates plus a cross-judge |
 | interrogate | 1 reviewer on an executor whose model differs from the author's, plus optionally one free advisory reviewer on a `self-hosted` executor | one reviewer per configured model |
 | reflect, why, how, poteto-mode subagents | as upstream (divided work) | — |
