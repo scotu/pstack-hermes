@@ -69,7 +69,14 @@ Then overwrite `pstack-models.md` completely, so re-runs stay idempotent:
 
 # pstack role → executor for this Hermes profile. Read by the pstack-on-hermes and pstack-economy skills.
 # parent = this session's chat model · delegate = delegate_task child (delegation.model) · profile:<name> = message_agent to that bot
+<<<<<<< HEAD
 # chat model: <model> · delegation.model: <model or "unset (= chat model)"> · cron model: <model or "none">
+||||||| 5fc09c7
+# chat model: <model> · delegation.model: <model or "unset (= chat model)">
+# defaults: 2
+=======
+# chat model: <model> · delegation.model: <model or "unset (= chat model)">
+>>>>>>> refs/heads/upstream
 # defaults: 3
 feature, refactoring: delegate
 bug-fix: delegate
@@ -82,7 +89,13 @@ swarm workers: delegate
 interrogate reviewers: delegate
 ```
 
+<<<<<<< HEAD
 These are the defaults. Replace them with whatever the user confirmed. Mark at most one model `cron`. Keep the `# defaults: 3` line: poteto-mode reads a rule without it as written by an older setup. Drop any `how explorer`, `how explainer`, `why investigators`, `why synthesizer`, `hardest tasks`, `reflect tooling`, `reflect judgment, divergent, synthesizer` or `architect runners` line from an older rule; those roles are retired.
+||||||| 5fc09c7
+These are the defaults. Replace them with whatever the user confirmed. Keep the `# defaults: 2` line: poteto-mode reads a rule without it as written by an older setup. Drop any `how explorer`, `how explainer`, `why investigators`, `why synthesizer`, `hardest tasks`, `reflect tooling`, `reflect judgment, divergent, synthesizer` or `architect runners` line from an older rule; those roles are retired.
+=======
+These are the defaults. Replace them with whatever the user confirmed. Keep the `# defaults: 3` line: poteto-mode reads a rule without it as written by an older setup. Drop any `how explorer`, `how explainer`, `why investigators`, `why synthesizer`, `hardest tasks`, `reflect tooling`, `reflect judgment, divergent, synthesizer` or `architect runners` line from an older rule; those roles are retired.
+>>>>>>> refs/heads/upstream
 
 ## 6. Confirm
 
