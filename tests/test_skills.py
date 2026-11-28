@@ -68,7 +68,7 @@ class SplitTickPlaybooksTest(unittest.TestCase):
     PLAYBOOKS = ROOT / "skills" / "poteto-mode" / "playbooks"
 
     def test_every_loop_1h_sentence_names_the_conditions(self):
-        for name in ("multi-phase-plan.md", "autopilot-full.md", "autopilot-stack.md"):
+        for name in ("autopilot-full.md", "autopilot-stack.md"):
             text = (self.PLAYBOOKS / name).read_text()
             self.assertIn("pstack-audit-", text, name)
             for line in text.splitlines():

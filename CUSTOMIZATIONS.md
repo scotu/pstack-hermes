@@ -60,16 +60,17 @@ Spec: https://github.com/scotu/agent-plugin-factory/blob/main/docs/specs/2026-10
 Touches: skills/setup-pstack/SKILL.md
 Check: python3 -m unittest tests.test_skills.SetupInventoryTest passes
 
-## C-004 — poteto-mode: one live lane per distinct check  [active]
+## C-004 — poteto-mode: one live lane per distinct check  [retired]
 Intent: multi-phase plans run one live-verification lane per distinct check (no repeats) and state "(N lanes)"; ten lanes only when going wide. check-plan.mjs accepts both phrasings and requires lanes numbered exactly 1..N.
 Why: ten lanes repeat about five distinct checks; the repeats spend quota without adding coverage.
 Spec: https://github.com/scotu/agent-plugin-factory/blob/main/docs/specs/2026-10-04-pstack-economy-design.md
 Touches: skills/poteto-mode/scripts/check-plan.mjs, skills/poteto-mode/playbooks/multi-phase-plan.md
 Check: python3 -m unittest tests.test_check_plan tests.test_principles.EconomyPrincipleTest passes; grep -c "Ten lanes" skills/poteto-mode/playbooks/multi-phase-plan.md prints 1
+Retired: 2026-11-29. Upstream 0.15.48 rewrote multi-phase-plan.md without live lanes and deleted check-plan.mjs, so there are no lanes left to trim. The ten-lanes-only-when-going-wide rule still holds tree-wide through P-1 and EconomyPrincipleTest.
 
 ## C-005 — poteto-mode: split audit tick instead of an hourly root loop  [active]
-Intent: programs arm a split audit tick (free self-hosted cron watcher pstack-audit-<program> running pstack-audit-watch.py, escalating to the root, which does the judgment) when pstack-models.md has a cron model; otherwise no tick (audit on report-back); the hourly /loop 1h root tick only when going wide. check-plan.mjs accepts /loop 1h or pstack-audit- as the program marker.
+Intent: programs arm a split audit tick (free self-hosted cron watcher pstack-audit-<program> running pstack-audit-watch.py, escalating to the root, which does the judgment) when pstack-models.md has a cron model; otherwise no tick (audit on report-back); the hourly /loop 1h root tick only when going wide.
 Why: an hourly tick on a paid model re-audits unchanged state; mechanical liveness checks are free on a self-hosted model, and judgment is needed only when something changed.
 Spec: https://github.com/scotu/agent-plugin-factory/blob/main/docs/specs/2026-10-04-pstack-economy-design.md
-Touches: skills/poteto-mode/playbooks/multi-phase-plan.md, skills/poteto-mode/playbooks/autopilot-full.md, skills/poteto-mode/playbooks/autopilot-stack.md, skills/poteto-mode/scripts/check-plan.mjs, skills/pstack-economy/audit-watch/
-Check: python3 -m unittest tests.test_check_plan tests.test_audit_watch tests.test_skills.SplitTickPlaybooksTest passes
+Touches: skills/poteto-mode/playbooks/autopilot-full.md, skills/poteto-mode/playbooks/autopilot-stack.md, skills/pstack-economy/audit-watch/, tests/test_skills.py
+Check: python3 -m unittest tests.test_audit_watch tests.test_skills.SplitTickPlaybooksTest passes
