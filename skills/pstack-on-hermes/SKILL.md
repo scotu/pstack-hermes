@@ -71,6 +71,6 @@ Hermes has no per-call model. The chat model runs this session, and every `deleg
 
 ## Scripts
 
-`poteto-mode/scripts/` (`watch-pr`, `check-plan.mjs`, `worktree-audit.sh`) live under `plugins/pstack/skills/poteto-mode/scripts/` in the profile's Hermes home. They need `bun`, `node`, and `gh` on PATH. Run `bun install` there once before the first use. `worktree-audit.sh` reads Cursor transcript paths and finds nothing on Hermes, so treat its "no transcript" signal as unknown, not as idle.
+`poteto-mode/scripts/` (`watch-pr`, `worktree-audit.sh`) live under `plugins/pstack/skills/poteto-mode/scripts/` in the profile's Hermes home. They need `bun` and `gh` on PATH. Run `bun install` there once before the first use. `worktree-audit.sh` reads Cursor transcript paths and finds nothing on Hermes, so treat its "no transcript" signal as unknown, not as idle.
 
 `statechart`'s `scripts/statechart` needs a runtime that runs TypeScript (`bun`, or a `node` new enough to strip types). Its first run installs TLC and Java with `mise` and needs the network. When either is missing on this host, say so in one line and stop.
