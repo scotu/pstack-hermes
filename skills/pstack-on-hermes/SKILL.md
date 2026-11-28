@@ -18,6 +18,7 @@ pstack's skills are upstream text written for Cursor, kept unedited so they stay
 - When you delegate, give the child the full skill names it must load.
 - Cursor's built-in `create-skill` becomes the Hermes skill format: `SKILL.md` with `name` and `description` frontmatter, where `name` matches its directory, placed under the profile's `skills/<category>/<name>/`. Use `skill_manage` or write the file.
 - Cursor's built-in `babysit` doesn't exist. Use pstack's Babysit playbook, which is what poteto-mode wants anyway.
+- pstack has no `/orchestrate` skill, and the separate `orchestrate` plugin is not installed. For multi-agent work use poteto-mode's Autopilot-full or Autopilot-stack playbook, or the **figure-it-out** skill.
 - `make-bot-ui` is not in this build. Bots that need it ship their own.
 
 ## Subagents
