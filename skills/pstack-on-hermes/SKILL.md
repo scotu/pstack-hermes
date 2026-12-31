@@ -55,6 +55,7 @@ Hermes has no per-call model. The chat model runs this session, and every `deleg
 - `.cursor/skills/`, `~/.cursor/skills/`, `~/.cursor/plugins/` become the profile's `skills/` and `plugins/` directories under its Hermes home.
 - `plugins/cache/` (an installed plugin's copy) becomes the profile's `plugins/<plugin>/` directory. `hermes plugins update` replaces it, so copy a skill into the profile's `skills/` before you edit it.
 - **Embedding a screenshot or video** inline in the reply becomes sending the file as an attachment where the chat platform accepts one. Otherwise give its absolute path.
+- For spatial explanations in `teach`, use an available image tool or build a labeled Mermaid or text diagram one step at a time. Use real screenshots when available.
 - `/visualize` (Cursor's chart renderer) doesn't exist. Draw numbers as a Mermaid `xychart-beta` or `pie` block. Where the chat doesn't render Mermaid (Telegram, Discord), give the numbers in one sentence.
 - Cursor's UI doesn't exist: Custom Modes, "Use as Mode", Option+Enter, the Agents Window, Plan Mode, `/add-plugin`, and Customize in the sidebar. Load poteto-mode at the start of each task instead of a mode, and use the Multi-phase plan playbook instead of Plan Mode. pstack installs with `hermes -p <profile> plugins install https://github.com/scotu/pstack-hermes --enable`, and its files are at `github.com/scotu/pstack-hermes`. Install steps for Cursor or Claude Code, such as `/plugin marketplace add cursor/plugins`, don't apply on Hermes.
 - Text saying pstack is built for Cursor, or that its subagents, model roles or `/loop` may not work elsewhere, predates this mapping. On Hermes they work through this skill.
@@ -71,6 +72,6 @@ Hermes has no per-call model. The chat model runs this session, and every `deleg
 
 ## Scripts
 
-`poteto-mode/scripts/` (`watch-pr`, `worktree-audit.sh`) live under `plugins/pstack/skills/poteto-mode/scripts/` in the profile's Hermes home. They need `bun` and `gh` on PATH. Run `bun install` there once before the first use. `worktree-audit.sh` reads Cursor transcript paths and finds nothing on Hermes, so treat its "no transcript" signal as unknown, not as idle.
+`poteto-mode/scripts/` (`watch-pr`, `worktree-audit.sh`) live under `plugins/pstack/skills/poteto-mode/scripts/` in the profile's Hermes home. They need `bun` and `gh` on PATH. Run `bun install` there once before the first use. `worktree-audit.sh` uses Python 3 and reads workspace metadata from the active profile’s state database. Set `HERMES_HOME` to that profile when running outside Hermes. Confirm pinned and active sessions with the operator. Missing history requires review.
 
 `statechart`'s `scripts/statechart` needs a runtime that runs TypeScript (`bun`, or a `node` new enough to strip types). Its first run installs TLC and Java with `mise` and needs the network. When either is missing on this host, say so in one line and stop.
