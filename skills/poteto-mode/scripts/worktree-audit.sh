@@ -56,6 +56,7 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
+now=$(date +%s)
 history=$(mktemp) || exit 1
 trap 'rm -f "$prs" "$history"' EXIT
 roots=()
@@ -118,4 +119,3 @@ git worktree list --porcelain | awk '/^worktree /{print substr($0,10)}' | while 
     printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" \
 		"$size" "$age" "$merged" "$dirty" "$remote" "$pr" "$last" "$bucket" "$wt"
 done | sort -t$'\t' -k1,1 -rh
-
