@@ -27,6 +27,7 @@ For a duplicated-work panel role in `pstack-models.md` (arena runners, arena cro
 | swarm, coverage slices | one worker per slice, no cap | — |
 | swarm, races and best-of | no race, one worker per arm | upstream races |
 | arena | 2 candidates on different executors or model families, judged by the parent against the rubric, with no separate cross-judge | 3 candidates plus a cross-judge |
+| Eval and /no-prose | 1 run per distinct condition and task, with the same model across conditions. Use the arena judging rule for subjective scores. | Additional models or replicates and a separate blinded judge |
 | interrogate | 1 reviewer on an executor whose model differs from the author's, plus optionally one free advisory reviewer on a `self-hosted` executor | one reviewer per configured model |
 | reflect, why, how, poteto-mode subagents | as upstream (divided work) | — |
 | live verification | one lane per distinct check, with no repeats | ten lanes |
